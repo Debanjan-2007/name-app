@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: ./backend
+    hostname: nameback
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    networks:
+      - dockapp-networks
+
+  frontend:
+    build: ./frontend
+    hostname: namefront
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      BACKEND_URL: http://backend:8000
+    networks:
+      - dockapp-networks
+    links:
+      - backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+networks:
+  dockapp-networks: {}
